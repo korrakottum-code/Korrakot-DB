@@ -157,16 +157,19 @@ export function getReportingPeriods(
         notes: ["เปรียบเทียบวันเต็มกับวันเต็มก่อนหน้า"],
       };
     }
+    // N วันล่าสุด = วันเต็ม N วันถึงเมื่อวาน ไม่รวมวันนี้ — เหมือน "Last N days" ของ Ads Manager
+    // (เดิมรวมวันนี้ ตัวเลขเลยไม่ตรงกับ Meta ทั้งที่ข้อมูลครบ ทีมเทียบแล้วนึกว่า Lead หาย)
     case "last_7d": {
-      const since = subDays(today, 6);
+      const since = subDays(today, 7);
+      const until = subDays(today, 1);
       return {
         timezone,
         asOf,
-        current: period(since, today),
-        comparison: period(subDays(since, 7), subDays(today, 7)),
+        current: period(since, until),
+        comparison: period(subDays(since, 7), subDays(until, 7)),
         comparisonMode: "equal_length",
         comparisonFair: true,
-        notes: ["ช่วงก่อนหน้ามีจำนวนวันเท่ากัน"],
+        notes: ["7 วันเต็มถึงเมื่อวาน (ไม่รวมวันนี้) เหมือน Last 7 days ของ Meta", "ช่วงก่อนหน้ามีจำนวนวันเท่ากัน"],
       };
     }
     case "this_month": {
@@ -216,15 +219,16 @@ export function getReportingPeriods(
     }
     case "last_30d":
     default: {
-      const since = subDays(today, 29);
+      const since = subDays(today, 30);
+      const until = subDays(today, 1);
       return {
         timezone,
         asOf,
-        current: period(since, today),
-        comparison: period(subDays(since, 30), subDays(today, 30)),
+        current: period(since, until),
+        comparison: period(subDays(since, 30), subDays(until, 30)),
         comparisonMode: "equal_length",
         comparisonFair: true,
-        notes: ["ช่วงก่อนหน้ามีจำนวนวันเท่ากัน"],
+        notes: ["30 วันเต็มถึงเมื่อวาน (ไม่รวมวันนี้) เหมือน Last 30 days ของ Meta", "ช่วงก่อนหน้ามีจำนวนวันเท่ากัน"],
       };
     }
   }

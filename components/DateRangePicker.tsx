@@ -95,10 +95,11 @@ export default function DateRangePicker({ since, until, onApply }: DateRangePick
     { label: "สัปดาห์ที่แล้ว", since: fmtDate(startOfWeek(sub(7))), until: fmtDate(sub(((today.getDay() + 6) % 7) + 1)) },
     { label: "เดือนนี้", since: fmtDate(startOfMonth(today)), until: todayStr },
     { label: "เดือนที่แล้ว", since: fmtDate(startOfMonth(new Date(today.getFullYear(), today.getMonth() - 1))), until: fmtDate(endOfMonth(new Date(today.getFullYear(), today.getMonth() - 1))) },
-    { label: "7 วัน", since: fmtDate(sub(6)), until: todayStr },
-    { label: "14 วัน", since: fmtDate(sub(13)), until: todayStr },
-    { label: "30 วัน", since: fmtDate(sub(29)), until: todayStr },
-    { label: "3 เดือน", since: fmtDate(sub(89)), until: todayStr },
+    // N วัน = วันเต็มถึงเมื่อวาน ไม่รวมวันนี้ เหมือน "Last N days" ของ Meta (ดู lib/reporting.ts)
+    { label: "7 วัน", since: fmtDate(sub(7)), until: fmtDate(sub(1)) },
+    { label: "14 วัน", since: fmtDate(sub(14)), until: fmtDate(sub(1)) },
+    { label: "30 วัน", since: fmtDate(sub(30)), until: fmtDate(sub(1)) },
+    { label: "3 เดือน", since: fmtDate(sub(90)), until: fmtDate(sub(1)) },
   ];
 
   // Calendar grid

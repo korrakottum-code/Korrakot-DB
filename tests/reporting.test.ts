@@ -38,6 +38,16 @@ test("reporting periods use equal-length comparisons and MTD", () => {
   assert.equal(last7.current.days, 7);
   assert.equal(last7.comparison.days, 7);
   assert.equal(last7.comparisonFair, true);
+  // ไม่รวมวันนี้ (11 ก.ค.) เหมือน Last 7 days ของ Meta
+  assert.equal(last7.current.since, "2026-07-04");
+  assert.equal(last7.current.until, "2026-07-10");
+  assert.equal(last7.comparison.since, "2026-06-27");
+  assert.equal(last7.comparison.until, "2026-07-03");
+
+  const last30 = getReportingPeriods("last_30d", { now });
+  assert.equal(last30.current.since, "2026-06-11");
+  assert.equal(last30.current.until, "2026-07-10");
+  assert.equal(last30.current.days, 30);
 
   // MTD เทียบเฉพาะวันที่จบแล้ว: วันที่ 11 → เทียบ 1-10 เดือนนี้ กับ 1-10 เดือนก่อน
   const mtd = getReportingPeriods("this_month", { now });

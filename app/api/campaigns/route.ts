@@ -24,10 +24,11 @@ function getPresetRange(preset: string): { since: string; until: string } {
       const y = subDays(today, 1);
       return { since: format(y, fmt), until: format(y, fmt) };
     }
+    // ไม่รวมวันนี้ เหมือน "Last N days" ของ Meta — ต้องตรงกับ getReportingPeriods ใน lib/reporting.ts
     case "last_7d":
-      return { since: format(subDays(today, 6), fmt), until: format(today, fmt) };
+      return { since: format(subDays(today, 7), fmt), until: format(subDays(today, 1), fmt) };
     case "last_30d":
-      return { since: format(subDays(today, 29), fmt), until: format(today, fmt) };
+      return { since: format(subDays(today, 30), fmt), until: format(subDays(today, 1), fmt) };
     case "this_month":
       return { since: format(startOfMonth(today), fmt), until: format(today, fmt) };
     case "last_month": {
@@ -35,7 +36,7 @@ function getPresetRange(preset: string): { since: string; until: string } {
       return { since: format(startOfMonth(lm), fmt), until: format(endOfMonth(lm), fmt) };
     }
     default:
-      return { since: format(subDays(today, 29), fmt), until: format(today, fmt) };
+      return { since: format(subDays(today, 30), fmt), until: format(subDays(today, 1), fmt) };
   }
 }
 
